@@ -11,8 +11,6 @@ obj/
 .vs/
 
 # Ignore projects for packaging
-CLI.Package.MSI/
-CLI.Package.ZIP/
 Packager/
 
 # Ignore solution files
