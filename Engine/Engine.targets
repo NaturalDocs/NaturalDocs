@@ -176,22 +176,22 @@
 				/>
 			<Copy
 				Condition="'$(Platform)'=='macOS_x64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Mac.x64.dylib"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-macos-x64.dylib"
 				DestinationFolder="$(TargetDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='macOS_ARM64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Mac.ARM64.dylib"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-macos-arm64.dylib"
 				DestinationFolder="$(TargetDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='Linux_x64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Linux.x64.so"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-linux-x64.so"
 				DestinationFolder="$(TargetDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='Linux_ARM64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Linux.ARM64.so"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-linux-arm64.so"
 				DestinationFolder="$(TargetDir)"
 				/>
 
@@ -215,22 +215,22 @@
 				/>
 			<Copy
 				Condition="'$(Platform)'=='macOS_x64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Mac.x64.dylib"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-macos-x64.dylib"
 				DestinationFolder="$(PublishDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='macOS_ARM64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Mac.ARM64.dylib"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-macos-arm64.dylib"
 				DestinationFolder="$(PublishDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='Linux_x64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Linux.x64.so"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-linux-x64.so"
 				DestinationFolder="$(PublishDir)"
 				/>
 			<Copy
 				Condition="'$(Platform)'=='Linux_ARM64'"
-				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite.Linux.ARM64.so"
+				SourceFiles="$(NaturalDocsSourceDir)Engine\Resources\SQLite\libSQLite-linux-arm64.so"
 				DestinationFolder="$(PublishDir)"
 				/>
 
@@ -244,27 +244,34 @@
 
 			<Delete Files="$(TargetDir)SQLite.Win.x64.dll" />
 			<Delete Files="$(TargetDir)SQLite.Win.ARM64.dll" />
+			<Delete Files="$(TargetDir)libSQLite-macos-x64.dylib" />
+			<Delete Files="$(TargetDir)libSQLite-macos-arm64.dylib" />
+			<Delete Files="$(TargetDir)libSQLite-linux-x64.so" />
+			<Delete Files="$(TargetDir)libSQLite-linux-arm64.so" />
+
+
+			<!-- Old file names, not in use anymore -->
+
+			<!-- From old x86 builds -->
+			<Delete Files="$(TargetDir)SQLite.Win.x86.dll" />
+			<Delete Files="$(TargetDir)libSQLite.Mac.x86.so" />
+			<Delete Files="$(TargetDir)libSQLite.Linux.x86.so" />
+
+			<!-- Before switching macOS to .dylib -->
+			<Delete Files="$(TargetDir)libSQLite.Mac.x64.so" />
+
+			<!-- Before current naming scheme -->
 			<Delete Files="$(TargetDir)libSQLite.Mac.x64.dylib" />
 			<Delete Files="$(TargetDir)libSQLite.Mac.ARM64.dylib" />
 			<Delete Files="$(TargetDir)libSQLite.Linux.x64.so" />
 			<Delete Files="$(TargetDir)libSQLite.Linux.ARM64.so" />
 
-
-			<!-- x86 builds, not in use anymore -->
-
-			<Delete Files="$(TargetDir)SQLite.Win.x86.dll" />
-			<Delete Files="$(TargetDir)libSQLite.Mac.x86.so" />
-			<Delete Files="$(TargetDir)libSQLite.Linux.x86.so" />
-
-
-			<!-- Old file names, not in use anymore -->
-
-			<Delete Files="$(TargetDir)libSQLite.Mac.x64.so" />
-			<Delete Files="$(TargetDir)NaturalDocs.Engine.SQLite.dll" />
+			<!-- Even older naming scheme -->
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Mac32.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Mac64.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Linux32.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Linux64.so" />
+			<Delete Files="$(TargetDir)NaturalDocs.Engine.SQLite.dll" />
 
 
 			<!-- Map file for Mono, not in use anymore -->
@@ -281,27 +288,34 @@
 
 			<Delete Files="$(PublishDir)SQLite.Win.x64.dll" />
 			<Delete Files="$(PublishDir)SQLite.Win.ARM64.dll" />
+			<Delete Files="$(PublishDir)libSQLite-macos-x64.dylib" />
+			<Delete Files="$(PublishDir)libSQLite-macos-arm64.dylib" />
+			<Delete Files="$(PublishDir)libSQLite-linux-x64.so" />
+			<Delete Files="$(PublishDir)libSQLite-linux-arm64.so" />
+
+
+			<!-- Old file names, not in use anymore -->
+
+			<!-- From old x86 builds -->
+			<Delete Files="$(PublishDir)SQLite.Win.x86.dll" />
+			<Delete Files="$(PublishDir)libSQLite.Mac.x86.so" />
+			<Delete Files="$(PublishDir)libSQLite.Linux.x86.so" />
+
+			<!-- Before switching macOS to .dylib -->
+			<Delete Files="$(PublishDir)libSQLite.Mac.x64.so" />
+
+			<!-- Before current naming scheme -->
 			<Delete Files="$(PublishDir)libSQLite.Mac.x64.dylib" />
 			<Delete Files="$(PublishDir)libSQLite.Mac.ARM64.dylib" />
 			<Delete Files="$(PublishDir)libSQLite.Linux.x64.so" />
 			<Delete Files="$(PublishDir)libSQLite.Linux.ARM64.so" />
 
-
-			<!-- x86 builds, not in use anymore -->
-
-			<Delete Files="$(PublishDir)SQLite.Win.x86.dll" />
-			<Delete Files="$(PublishDir)libSQLite.Mac.x86.so" />
-			<Delete Files="$(PublishDir)libSQLite.Linux.x86.so" />
-
-
-			<!-- Old file names, not in use anymore -->
-
-			<Delete Files="$(PublishDir)libSQLite.Mac.x64.so" />
-			<Delete Files="$(PublishDir)NaturalDocs.Engine.SQLite.dll" />
+			<!-- Even older naming scheme -->
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Mac32.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Mac64.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Linux32.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Linux64.so" />
+			<Delete Files="$(PublishDir)NaturalDocs.Engine.SQLite.dll" />
 
 
 			<!-- Map file for Mono, not in use anymore -->

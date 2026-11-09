@@ -27,13 +27,13 @@ namespace CodeClear.NaturalDocs.Engine.SQLite
 		#elif WINDOWS && ARM64
 			internal const string NativeLibraryPath = "SQLite.Win.ARM64.dll";
 		#elif MAC && X64
-			internal const string NativeLibraryPath = "libSQLite.Mac.x64.dylib";
+			internal const string NativeLibraryPath = "libSQLite-macos-x64.dylib";
 		#elif MAC && ARM64
-			internal const string NativeLibraryPath = "libSQLite.Mac.ARM64.dylib";
+			internal const string NativeLibraryPath = "libSQLite-macos-arm64.dylib";
 		#elif LINUX && X64
-			internal const string NativeLibraryPath = "libSQLite.Linux.x64.so";
+			internal const string NativeLibraryPath = "libSQLite-linux-x64.so";
 		#elif LINUX && ARM64
-			internal const string NativeLibraryPath = "libSQLite.Linux.ARM64.so";
+			internal const string NativeLibraryPath = "libSQLite-linux-arm64.so";
 		#else
 			#error No SQLite native library for this platform or platform constants aren't defined.
 		#endif
