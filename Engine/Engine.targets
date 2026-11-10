@@ -19,7 +19,7 @@
 		persisted to the <Individual Action Targets> they call.
 
 		Okay, fine, so then you can give each action target its own copy and just copy the logic that sets the property
-		in  there, right?  A little ugly but it should work?  No, MSBuild only executes targets once no matter how many
+		in there, right?  A little ugly but it should work?  No, MSBuild only executes targets once no matter how many
 		times they're called, so that's why they need to be separate targets.  Also, publishing doesn't execute a clean
 		beforehand, so if you want to do that you'd copy SQLite there once for the build, clean it once before the publish,
 		and then it won't copy a second time for the publish.
@@ -79,7 +79,9 @@
 			<CallTarget Targets="Engine_CleanForBuild_Translations" />
 			<CallTarget Targets="Engine_CleanForBuild_License" />
 
+			<!-- Additional targets for files left behind by previous version builds -->
 			<CallTarget Targets="Engine_CleanForBuild_Regex" />
+			<CallTarget Targets="Engine_CleanForBuild_DLLConfig" />
 
 		</Target>
 
@@ -113,7 +115,9 @@
 			<CallTarget Targets="Engine_CleanForPublish_Translations" />
 			<CallTarget Targets="Engine_CleanForPublish_License" />
 
+			<!-- Additional targets for files left behind by previous version builds -->
 			<CallTarget Targets="Engine_CleanForPublish_Regex" />
+			<CallTarget Targets="Engine_CleanForPublish_DLLConfig" />
 
 		</Target>
 
@@ -199,7 +203,7 @@
 
 
 		<!--
-			Publish Target: Engine_CopyForPublish_SQLite
+			Build Target: Engine_CopyForPublish_SQLite
 		-->
 		<Target Name="Engine_CopyForPublish_SQLite">
 
@@ -252,37 +256,32 @@
 
 			<!-- Old file names, not in use anymore -->
 
-			<!-- From old x86 builds -->
-			<Delete Files="$(TargetDir)SQLite.Win.x86.dll" />
-			<Delete Files="$(TargetDir)libSQLite.Mac.x86.so" />
-			<Delete Files="$(TargetDir)libSQLite.Linux.x86.so" />
-
-			<!-- Before switching macOS to .dylib -->
-			<Delete Files="$(TargetDir)libSQLite.Mac.x64.so" />
-
 			<!-- Before current naming scheme -->
 			<Delete Files="$(TargetDir)libSQLite.Mac.x64.dylib" />
 			<Delete Files="$(TargetDir)libSQLite.Mac.ARM64.dylib" />
 			<Delete Files="$(TargetDir)libSQLite.Linux.x64.so" />
 			<Delete Files="$(TargetDir)libSQLite.Linux.ARM64.so" />
 
+			<!-- Before switching macOS to .dylib -->
+			<Delete Files="$(TargetDir)libSQLite.Mac.x64.so" />
+
+			<!-- From old x86 builds -->
+			<Delete Files="$(TargetDir)SQLite.Win.x86.dll" />
+			<Delete Files="$(TargetDir)libSQLite.Mac.x86.so" />
+			<Delete Files="$(TargetDir)libSQLite.Linux.x86.so" />
+
 			<!-- Even older naming scheme -->
+			<Delete Files="$(TargetDir)NaturalDocs.Engine.SQLite.dll" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Mac32.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Mac64.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Linux32.so" />
 			<Delete Files="$(TargetDir)libNaturalDocs.Engine.SQLite.Linux64.so" />
-			<Delete Files="$(TargetDir)NaturalDocs.Engine.SQLite.dll" />
-
-
-			<!-- Map file for Mono, not in use anymore -->
-
-			<Delete Files="$(TargetDir)NaturalDocs.Engine.dll.config" />
 
 		</Target>
 
 
 		<!--
-			Publish Target: Engine_CleanForPublish_SQLite
+			Build Target: Engine_CleanForPublish_SQLite
 		-->
 		<Target Name="Engine_CleanForPublish_SQLite">
 
@@ -296,57 +295,26 @@
 
 			<!-- Old file names, not in use anymore -->
 
-			<!-- From old x86 builds -->
-			<Delete Files="$(PublishDir)SQLite.Win.x86.dll" />
-			<Delete Files="$(PublishDir)libSQLite.Mac.x86.so" />
-			<Delete Files="$(PublishDir)libSQLite.Linux.x86.so" />
-
-			<!-- Before switching macOS to .dylib -->
-			<Delete Files="$(PublishDir)libSQLite.Mac.x64.so" />
-
 			<!-- Before current naming scheme -->
 			<Delete Files="$(PublishDir)libSQLite.Mac.x64.dylib" />
 			<Delete Files="$(PublishDir)libSQLite.Mac.ARM64.dylib" />
 			<Delete Files="$(PublishDir)libSQLite.Linux.x64.so" />
 			<Delete Files="$(PublishDir)libSQLite.Linux.ARM64.so" />
 
+			<!-- Before switching macOS to .dylib -->
+			<Delete Files="$(PublishDir)libSQLite.Mac.x64.so" />
+
+			<!-- From old x86 builds -->
+			<Delete Files="$(PublishDir)SQLite.Win.x86.dll" />
+			<Delete Files="$(PublishDir)libSQLite.Mac.x86.so" />
+			<Delete Files="$(PublishDir)libSQLite.Linux.x86.so" />
+
 			<!-- Even older naming scheme -->
+			<Delete Files="$(PublishDir)NaturalDocs.Engine.SQLite.dll" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Mac32.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Mac64.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Linux32.so" />
 			<Delete Files="$(PublishDir)libNaturalDocs.Engine.SQLite.Linux64.so" />
-			<Delete Files="$(PublishDir)NaturalDocs.Engine.SQLite.dll" />
-
-
-			<!-- Map file for Mono, not in use anymore -->
-
-			<Delete Files="$(PublishDir)NaturalDocs.Engine.dll.config" />
-
-		</Target>
-
-
-		<!--
-			Build Target: Engine_CleanForBuild_Regex
-		-->
-		<Target Name="Engine_CleanForBuild_Regex">
-
-			<!-- Old file names, not in use anymore -->
-			<Delete
-				Files="$(TargetDir)NaturalDocs.Engine.Regex.dll"
-				/>
-
-		</Target>
-
-
-		<!--
-			Build Target: Engine_CleanForPublish_Regex
-		-->
-		<Target Name="Engine_CleanForPublish_Regex">
-
-			<!-- Old file names, not in use anymore -->
-			<Delete
-				Files="$(PublishDir)NaturalDocs.Engine.Regex.dll"
-				/>
 
 		</Target>
 
@@ -556,9 +524,7 @@
 		-->
 		<Target Name="Engine_CleanForBuild_License">
 
-			<Delete
-				Files="$(TargetDir)License.txt"
-				/>
+			<Delete Files="$(TargetDir)License.txt" />
 
 		</Target>
 
@@ -568,9 +534,55 @@
 		-->
 		<Target Name="Engine_CleanForPublish_License">
 
-			<Delete
-				Files="$(PublishDir)License.txt"
-				/>
+			<Delete Files="$(PublishDir)License.txt" />
+
+		</Target>
+
+
+		<!--
+			Build Target: Engine_CleanForBuild_Regex
+		-->
+		<Target Name="Engine_CleanForBuild_Regex">
+
+			<!-- Old file used to store precompiled regular expressions, but those have been embedded into the main binary
+					since .NET 8 -->
+			<Delete Files="$(TargetDir)NaturalDocs.Engine.Regex.dll" />
+
+		</Target>
+
+
+		<!--
+			Build Target: Engine_CleanForPublish_Regex
+		-->
+		<Target Name="Engine_CleanForPublish_Regex">
+
+			<!-- Old file used to store precompiled regular expressions, but those have been embedded into the main binary
+					since .NET 8 -->
+			<Delete Files="$(PublishDir)NaturalDocs.Engine.Regex.dll" />
+
+		</Target>
+
+
+		<!--
+			Build Target: Engine_CleanForBuild_DLLConfig
+		-->
+		<Target Name="Engine_CleanForBuild_DLLConfig">
+
+			<!-- Old file used to multitarget .NET Framework versions and have Mono map platform-specific SQLite libraries,
+					but neither of those are needed since moving to .NET 8 -->
+			<Delete Files="$(TargetDir)NaturalDocs.Engine.dll.config" />
+
+		</Target>
+
+
+		<!--
+			Build Target: Engine_CleanForPublish_DLLConfig
+		-->
+		<Target Name="Engine_CleanForPublish_DLLConfig">
+
+			<!-- Old file used to multitarget .NET Framework versions and have Mono map platform-specific SQLite libraries,
+					but neither of those are needed since moving to .NET 8 -->
+			<Delete Files="$(PublishDir)NaturalDocs.Engine.dll.config" />
 
 		</Target>
 

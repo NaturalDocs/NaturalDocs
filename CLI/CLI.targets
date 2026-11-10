@@ -18,11 +18,33 @@
 	-->
 
 			<!--
+				Build Target: CLI_AfterClean
+			-->
+			<Target Name="CLI_AfterClean" AfterTargets="Clean">
+
+				<!-- Targets for files left behind by previous version builds -->
+				<CallTarget Targets="CLI_CleanForBuild_EXEConfig" />
+
+			</Target>
+
+
+			<!--
 				Build Target: CLI_AfterBuild
 			-->
 			<Target Name="CLI_AfterBuild" AfterTargets="Build">
 
 				<CallTarget Targets="CLI_CopyForBuild_Translations" />
+
+			</Target>
+
+
+			<!--
+				Build Target: CLI_BeforePublish
+			-->
+			<Target Name="CLI_BeforePublish" BeforeTargets="Publish">
+
+				<!-- Targets for files left behind by previous version builds -->
+				<CallTarget Targets="CLI_CleanForPublish_EXEConfig" />
 
 			</Target>
 
@@ -89,6 +111,28 @@
 				Note that there is not a corresponding CleanForPublish target.  This is because the Engine's CleanForPublish target
 				will remove the entire folder so we don't want to duplicate that.
 			-->
+
+		</Target>
+
+
+		<!--
+			Build Target: CLI_CleanForBuild_EXEConfig
+		-->
+		<Target Name="CLI_CleanForBuild_EXEConfig">
+
+			<!-- Old file used to multitarget .NET Framework versions, not needed since moving to .NET 8 -->
+			<Delete Files="$(TargetDir)NaturalDocs.exe.config" />
+
+		</Target>
+
+
+		<!--
+			Build Target: CLI_CleanForPublish_EXEConfig
+		-->
+		<Target Name="CLI_CleanForPublish_EXEConfig">
+
+			<!-- Old file used to multitarget .NET Framework versions, not needed since moving to .NET 8 -->
+			<Delete Files="$(PublishDir)NaturalDocs.exe.config" />
 
 		</Target>
 
