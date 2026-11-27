@@ -59,7 +59,7 @@ namespace CodeClear.NaturalDocs.Engine.Config.ConfigFiles
 					{
 					result = false;
 					}
-				else if (!binaryFile.Version.IsAtLeastRelease("2.3") &&  // Reparse everything for 2.3
+				else if (!binaryFile.Version.IsAtLeastRelease("2.4") &&  // Reparse everything for 2.4
 						  !binaryFile.Version.IsSamePreRelease(Engine.Instance.Version))
 					{
 					binaryFile.Close();
