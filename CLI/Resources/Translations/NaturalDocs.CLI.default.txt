@@ -114,18 +114,18 @@ This program is licensed under the AGPL
 
 Syntax:
 
-    NaturalDocs [project configuration folder] [additional options]
+    naturaldocs [project configuration folder] [additional options]
 
-    NaturalDocs -i [input (source) folder]
+    naturaldocs -i [input (source) folder]
                 -p [project configuration folder]
                 -o [output format] [output (documentation) folder]
                 [additional options]
 
 Examples:
 
-    NaturalDocs C:\My Project\Natural Docs Config
+    naturaldocs C:\My Project\Natural Docs Config
 
-    NaturalDocs -i /project/src -p /project/ndconfig -o html /project/doc
+    naturaldocs -i ~/project/src -p ~/project/ndconfig -o html ~/project/doc
 
 
 Folder Parameters
